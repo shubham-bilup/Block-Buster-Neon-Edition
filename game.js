@@ -32,7 +32,7 @@ function start(m, fresh) {
   if (!s) {
     s = { g: Array(64).fill(0), score: 0, combo: 0, rot: 3, bomb: 1,
       seed: mode === 'daily' ? +today().replaceAll('-', '') : Date.now() | 0 };
-    s.p = [newPiece(), newPiece(), newPiece(), null]; // slot 3 is hold
+    s.p = [newPiece(), newPiece(), newPiece()];
   }
   draw(); checkOver();
 }
@@ -82,17 +82,17 @@ function paint(cleared = []) {
 
 function draw(cleared = []) {
   paint(cleared);
-  $('level').textContent = level();
+  if ($('level')) $('level').textContent = level();
+  if ($('combo')) $('combo').textContent = s.combo;
   [...$('slots').children].forEach((el, i) => {
-    el.replaceChildren(s.p[i] ? pieceEl(s.p[i]) : (i === 3 ? 'Hold' : ''));
+    el.replaceChildren(s.p[i] ? pieceEl(s.p[i]) : '');
   });
   const best = Math.max(load(key() + '-best') || 0, s.score);
   save(key() + '-best', best); save(key(), s);
-  $('score').textContent = s.score; $('best').textContent = best; $('combo').textContent = s.combo;
-  $('rot').textContent = `Rotate (${s.rot})`; $('bomb').textContent = `Bomb (${s.bomb})`;
+  $('score').textContent = s.score; $('best').textContent = best;
   $('undo').textContent = 'Undo';
   $('undo').disabled = !past;
-  for (const id of ['rot', 'bomb']) $(id).classList.toggle('on', tool === id);
+  for (const id of ['rot', 'bomb']) if ($(id)) $(id).classList.toggle('on', tool === id);
   for (const id of ['classic', 'daily']) $(id).classList.toggle('on', mode === id);
 }
 
@@ -139,8 +139,7 @@ function checkOver() {
     for (let r = 0; r < (s.rot ? 4 : 1); r++, p = turn(p)) if (canPlace(p)) return true;
     return false;
   });
-  const canStash = !s.p[3] && s.p.slice(0, 3).filter(Boolean).length === 1;
-  if (movable || s.bomb || canStash || stats.coins >= (mode === 'daily' ? 15 : 15)) return;
+  if (movable || s.bomb || stats.coins >= 15) return;
   $('final').textContent = `You scored ${s.score}.`;
   if (!$('over').open) $('over').showModal();
 }
@@ -170,14 +169,8 @@ function move(e) {
 function drop(e) {
   if (!drag) return;
   const t = target(e), n = drag.n;
-  const h = $('slots').children[3].getBoundingClientRect();
   drag.el.remove(); drag = null;
   if (t) return place(n, ...t);
-  if (n < 3 && e.clientX > h.left && e.clientX < h.right && e.clientY > h.top && e.clientY < h.bottom) {
-    past = JSON.stringify(s);
-    [s.p[n], s.p[3]] = [s.p[3], s.p[n]];
-    refill();
-  }
   draw(); checkOver();
 }
 
@@ -195,9 +188,9 @@ for (let i = 0; i < 64; i++) {
   };
   $('board').append(c);
 }
-for (let n = 0; n < 4; n++) {
+for (let n = 0; n < 3; n++) {
   const el = document.createElement('div');
-  el.className = 'slot' + (n === 3 ? ' hold' : '');
+  el.className = 'slot';
   el.onpointerdown = e => {
     if (!s.p[n] || drag) return;
     if (tool === 'rot') {
@@ -215,16 +208,16 @@ for (let n = 0; n < 4; n++) {
 addEventListener('pointermove', move);
 addEventListener('pointerup', drop);
 addEventListener('pointercancel', () => { drag?.el.remove(); drag = null; draw(); });
-$('rot').onclick = () => { tool = tool !== 'rot' && s.rot ? 'rot' : null; draw(); };
-$('bomb').onclick = () => { tool = tool !== 'bomb' && s.bomb ? 'bomb' : null; draw(); };
+if ($('rot')) $('rot').onclick = () => { tool = tool !== 'rot' && s.rot ? 'rot' : null; draw(); };
+if ($('bomb')) $('bomb').onclick = () => { tool = tool !== 'bomb' && s.bomb ? 'bomb' : null; draw(); };
 $('undo').onclick = () => { if (past) { s = JSON.parse(past); past = null; draw(); } };
 $('classic').onclick = () => start('classic');
 $('daily').onclick = () => start('daily');
 $('new').onclick = () => start(mode, true);
 $('again').onclick = () => { $('over').close(); start(mode, true); };
-$('mute').onclick = () => { muted = !muted; $('mute').textContent = muted ? 'Sound off' : 'Sound on'; };
+$('mute').onclick = () => { muted = !muted; $('mute').textContent = muted ? '×' : '♪'; };
 $('share').onclick = async () => {
-  const text = `I scored ${s.score} in Ember Grid ${mode === 'daily' ? 'daily ' + today() : ''}. Beat me: ${location.href}`;
+  const text = `I scored ${s.score} in Block Buster ${mode === 'daily' ? 'daily ' + today() : ''}. Beat me: ${location.href}`;
   try {
     if (navigator.share) await navigator.share({ text });
     else { await navigator.clipboard.writeText(text); $('share').textContent = 'Copied'; }

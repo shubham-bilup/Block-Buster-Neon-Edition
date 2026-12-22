@@ -1,10 +1,20 @@
-# Ember Grid
+# Block Buster - Neon Edition
+
+A responsive HTML, CSS, and JavaScript block puzzle inspired by modern block-blast-style games.
+
+## Features
+- 8×8 board with three-piece drag tray
+- Classic, daily, and timed Blitz modes
+- Row and column clearing with combos
+- Hint, hammer, shuffle, undo, and coin power-ups
+- Local high scores and game progress
+- Mobile touch controls and offline support
 
 ## Put it online with GitHub Pages
-1. Create a public repository named `ember-grid`.
+1. Create a public repository named `Block-Buster-Neon-Edition`.
 2. Add file > Upload files: upload all these files (index.html must be at the top level).
 3. Settings > Pages > Source: Deploy from a branch > `main`, `/ (root)` > Save.
-4. After a few minutes it is live at `https://YOURNAME.github.io/ember-grid/`.
+4. After a few minutes it is live at `https://YOURNAME.github.io/Block-Buster-Neon-Edition/`.
 5. Replace YOURNAME in index.html with your GitHub username.
 
 ## Get traffic
