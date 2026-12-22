@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember Grid: Free Block Puzzle Game Online</title>
+<meta name="description" content="Free online block puzzle. Clear rows, and columns, use bombs and hold, and play a new daily challenge. No download.">
+<meta property="og:title" content="Ember Grid block puzzle">
+<meta property="og:description" content="Can you beat today's daily challenge?">
+<link rel="canonical" href="https://YOURNAME.github.io/ember-grid/">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>Ember Grid</h1><button id="mute">Sound on</button></header>
+<div class="stats"><p>Score <b id="score">0</b></p><p>Best <b id="best">0</b></p><p>Level <b id="level">1</b></p><p>Combo <b id="combo">0</b></p></div>
+<nav><button id="classic">Classic</button><button id="daily">Daily</button><button id="blitz">Blitz</button><button id="new">Restart</button></nav>
+<p>Coins <span id="coins"></span><span id="timer"></span></p>
+<div id="board" aria-label="Game board"></div>
+<div id="slots"></div>
+<div class="tools"><button id="rot"></button><button id="bomb"></button><button id="undo"></button></div>
+<div class="tools"><button id="hint">Hint 10</button><button id="hammer">Hammer 15</button><button id="shuffle">Shuffle 20</button><button id="stats">Awards</button></div>
+<p id="msg" role="status">Drag a piece onto the board. Fill a row, or column to clear it.</p>
+<dialog id="info"><h2>Awards</h2><p id="record"></p><ul id="goals"></ul><p>Themes</p><div id="themes"></div><button id="close">Close</button></dialog>
+<dialog id="over"><h2>No moves left</h2><p id="final"></p><button id="share">Share score</button><button id="again">Play again</button></dialog>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
